@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mihira.Core\Mihira.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.Interop.Runtime</AssemblyName>
+    <RootNamespace>Mihira.Interop.Runtime</RootNamespace>
+    <Description>.NET Runtime 互操作样例：供 pythonnet/JNI/dotnet-host 等方式直接加载标准 DLL。</Description>
+  </PropertyGroup>
+</Project>
+

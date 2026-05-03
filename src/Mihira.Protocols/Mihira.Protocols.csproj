@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Mihira.Config\Mihira.Config.csproj" />
+    <ProjectReference Include="..\Mihira.Core\Mihira.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.Protocols</AssemblyName>
+    <RootNamespace>Mihira.Protocols</RootNamespace>
+    <Description>协议模块：TCP/UDP/HTTP/SOCKS/SS/VLESS 等代理协议实现。</Description>
+  </PropertyGroup>
+</Project>

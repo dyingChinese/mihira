@@ -1,0 +1,34 @@
+digraph G {
+  rankdir=LR
+  nodesep=0.55
+  ranksep=0.9
+
+  node [shape=box style="rounded,filled" fillcolor="#F7FAFC" fontname="Noto Sans CJK SC" fontsize=14 margin="0.28,0.20"]
+  edge [fontname="Noto Sans CJK SC" fontsize=12 penwidth=1.2 color="#2D3748"]
+
+  core [label="Mihira.Core" fillcolor="#BEE3F8"]
+  protocols [label="Mihira.Protocols"]
+  network [label="Mihira.Network"]
+  config [label="Mihira.Config"]
+  rules [label="Mihira.Rules"]
+  conns [label="Mihira.Connections"]
+  host [label="Mihira.Host" fillcolor="#E9D8FD"]
+
+  protocols -> core
+  config -> core
+  rules -> core
+  conns -> core
+  network -> core
+  network -> protocols
+  rules -> protocols
+  host -> core
+  host -> protocols
+  host -> network
+  host -> config
+  host -> rules
+  host -> conns
+
+  // 规则：除 Core 外，禁止形成“横向共享业务依赖”；
+  // 如需共享能力，必须通过 Core 自定义抽象封装（避免第三方类型透传导致的隐式共享）。
+}
+

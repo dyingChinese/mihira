@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Mihira.Core</AssemblyName>
+    <RootNamespace>Mihira.Core</RootNamespace>
+    <Description>公共核心：基础接口、工具类、全局常量、异常基类（不透传第三方类型，确保依赖隔离）。</Description>
+  </PropertyGroup>
+</Project>
+

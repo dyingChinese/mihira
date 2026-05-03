@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Mihira.Core\Mihira.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.Connections</AssemblyName>
+    <RootNamespace>Mihira.Connections</RootNamespace>
+    <Description>连接模块：连接池、会话管理、流量统计。</Description>
+  </PropertyGroup>
+</Project>
+

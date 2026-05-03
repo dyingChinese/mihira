@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mihira.App.ViewModels"
+             x:Class="Mihira.App.Views.LogsView"
+             x:DataType="vm:LogsViewModel">
+  <Grid RowDefinitions="Auto,Auto,*" Margin="16">
+    <TextBlock Text="实时日志" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+      <TextBox Width="220" Watermark="关键字过滤" Text="{Binding 关键字}"/>
+      <Button Content="清空" Command="{Binding 清空命令}"/>
+      <Button Content="导出" Command="{Binding 导出命令}"/>
+    </StackPanel>
+
+    <Border Grid.Row="2" BorderThickness="1" BorderBrush="{DynamicResource ThemeBorderLowBrush}">
+      <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding 过滤后日志列表}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding}" FontFamily="Consolas" TextWrapping="NoWrap"/>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

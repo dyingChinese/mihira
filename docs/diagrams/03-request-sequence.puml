@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam ArrowColor #2D3748
+skinparam ParticipantBorderColor #2B6CB0
+skinparam ParticipantBackgroundColor #E8F4FD
+skinparam ParticipantFontColor #1A202C
+skinparam NoteBorderColor #CBD5E0
+skinparam NoteBackgroundColor #F7FAFC
+
+title 请求转发核心时序（示意骨架）
+
+actor "客户端" as Client
+participant "Mihira.Host\n(入口/编排)" as Host
+participant "Mihira.Config\n(快照/热更新)" as Config
+participant "Mihira.Rules\n(规则链)" as Rules
+participant "Mihira.Network\n(调度/IO)" as Network
+participant "Mihira.Protocols\n(协议实现)" as Protocols
+participant "Mihira.Connections\n(连接池/统计)" as Conns
+
+Client -> Host : 1. 入站连接/请求
+Host -> Config : 2. 获取配置快照
+Config --> Host : Snapshot
+Host -> Rules : 3. 规则匹配（责任链）
+Rules --> Host : Decision(Policy/Outbound)
+Host -> Network : 4. 下发 DispatchRequest
+Network -> Conns : 5. Rent 连接(可复用)
+Conns --> Network : PooledConnection
+Network -> Protocols : 6. 创建协议并握手(工厂+策略)
+Protocols --> Network : 连接就绪
+Network -> Client : 7. 全双工转发(TAP/非阻塞)
+
+note over Config
+配置热更新：Config 触发 Changed\nHost/Rules/Network 订阅并增量更新
+end note
+
+@enduml
+

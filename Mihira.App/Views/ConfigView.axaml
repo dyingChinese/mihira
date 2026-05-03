@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mihira.App.ViewModels"
+             x:Class="Mihira.App.Views.ConfigView"
+             x:DataType="vm:ConfigViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="12">
+      <TextBlock Text="配置管理（YAML）" FontSize="20" FontWeight="Bold"/>
+
+      <TextBlock Text="{Binding 配置路径}" Opacity="0.7" TextWrapping="Wrap"/>
+
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="代理端口" VerticalAlignment="Center" Margin="0,0,12,10"/>
+        <NumericUpDown Grid.Row="0" Grid.Column="1" Minimum="1" Maximum="65535" Value="{Binding 代理端口}" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="运行模式" VerticalAlignment="Center" Margin="0,0,12,10"/>
+        <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding 运行模式列表}" SelectedItem="{Binding 运行模式}" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="日志级别" VerticalAlignment="Center" Margin="0,0,12,10"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding 日志级别列表}" SelectedItem="{Binding 日志级别}" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="DNS" VerticalAlignment="Center" Margin="0,0,12,0"/>
+        <CheckBox Grid.Row="3" Grid.Column="1" Content="启用 DNS" IsChecked="{Binding DNS启用}"/>
+      </Grid>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="刷新" Command="{Binding 刷新命令}"/>
+        <Button Content="保存" Command="{Binding 保存命令}"/>
+        <Button Content="导入" Command="{Binding 导入命令}"/>
+        <Button Content="导出" Command="{Binding 导出命令}"/>
+        <Button Content="还原最近备份" Command="{Binding 还原备份命令}"/>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

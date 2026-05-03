@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mihira.App.Ui.SubscriptionEditWindow"
+        x:CompileBindings="False"
+        Width="520" Height="260"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="{Binding 标题}">
+  <Grid RowDefinitions="Auto,Auto,Auto,*" ColumnDefinitions="Auto,*" Margin="16">
+    <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="{Binding 标题}" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="名称" Margin="0,0,12,10"/>
+    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding 名称}" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="订阅链接" Margin="0,0,12,0"/>
+    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding 链接}" />
+
+    <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,8,0,0">
+      <CheckBox Content="启用" IsChecked="{Binding 启用}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+      <Button x:Name="CancelButton" Content="取消" />
+      <Button x:Name="OkButton" Content="保存" IsDefault="True"/>
+    </StackPanel>
+  </Grid>
+</Window>

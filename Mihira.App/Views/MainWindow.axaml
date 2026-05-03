@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Mihira.App.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+        x:Class="Mihira.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Mihira - Mihomo 内核管理器">
+
+  <Grid>
+    <Grid ColumnDefinitions="220,*" RowDefinitions="Auto,*">
+      <Border Grid.RowSpan="2" Background="{DynamicResource ThemeControlMidBrush}">
+        <StackPanel Margin="12" Spacing="12">
+          <TextBlock Text="Mihira" FontSize="22" FontWeight="Bold"/>
+          <ListBox ItemsSource="{Binding 导航项}" SelectedItem="{Binding 当前导航}">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding 标题}" Margin="8,6"/>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="1" Grid.Row="0" Background="{DynamicResource ThemeControlMidBrush}">
+        <TextBlock Margin="16,12" FontSize="16" FontWeight="Bold" Text="{Binding 当前页面.标题}"/>
+      </Border>
+
+      <ContentControl Grid.Column="1" Grid.Row="1" Content="{Binding 当前页面}"/>
+    </Grid>
+
+    <Border Background="#80000000" IsVisible="{Binding 正在加载}">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" Width="360">
+        <ProgressBar IsIndeterminate="True" Height="10"/>
+        <TextBlock Text="{Binding 加载提示}" Foreground="White" TextAlignment="Center" />
+        <TextBlock Text="{Binding 错误提示}" Foreground="White" TextAlignment="Center" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

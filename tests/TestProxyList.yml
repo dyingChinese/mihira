@@ -1,0 +1,120 @@
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: Rule
+log-level: info
+external-controller: 127.0.0.1:9090
+unified-delay: true
+hosts:
+  time.facebook.com: 17.253.84.125
+  time.android.com: 17.253.84.125
+dns:
+  enable: true
+  use-hosts: true
+  default-nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+    - 223.6.6.6
+    - 114.114.114.114
+    - 8.8.8.8
+    - tls://223.5.5.5
+    - tls://223.6.6.6
+    - tls://1.12.12.12
+    - tls://120.53.53.53
+  nameserver:
+    - tls://223.5.5.5
+    - tls://223.6.6.6
+    - tls://dot.pub
+    - tls://1.12.12.12
+    - tls://120.53.53.53
+Proxy:
+  - name: 您的客户端版本过旧
+    type: socks5
+    server: 127.0.0.1
+    port: 1080
+    port: 1080
+  - name: 在教程下载最新版客户端
+    type: socks5
+    server: 127.0.0.1
+    port: 1080
+Proxy Group:
+  - {name: 升级提示, type: select, proxies: [您的客户端版本过旧, 请前往 iKuuu 官网, 在教程下载最新版客户端]}
+Rules:
+  - DOMAIN-SUFFIX,time.is,DIRECT
+  - MATCH,DIRECT
+proxies:
+  - {name: 🇯🇵 日本Z03 | IEPL, server: u.4.u.1.j.q.u.8.d.jp03-ae5.entry.v51124-4.qpon, port: 490, type: ss, cipher: aes-256-gcm, password: cbcce40b-0fea-3c8c-8aea-3e5d00fa8236, udp: true}
+  - {name: 🇭🇰 香港Z04 | IEPL, server: r.4.u.n.6.r.7.8.d.hk04-ae5.entry.v51124-4.qpon, port: 806, type: ss, cipher: aes-256-gcm, password: cbcce40b-0fea-3c8c-8aea-3e5d00fa8236, udp: true}
+proxy-groups:
+  - name: 🔰 选择节点
+    type: select
+    proxies:
+      - 🇯🇵 日本Z03 | IEPL
+      - 🇭🇰 香港Z04 | IEPL
+      - DIRECT
+  - name: 🌏 爱奇艺&哔哩哔哩
+    type: select
+    proxies:
+      - 🇯🇵 日本Z03 | IEPL
+      - 🇭🇰 香港Z04 | IEPL
+      - DIRECT
+  - name: 📺 动画疯
+    type: select
+    proxies:
+      - 🔰 选择节点
+      - DIRECT
+  - name: 🎮 Steam 登录/下载
+    type: select
+    proxies:
+      - DIRECT
+      - 🔰 选择节点
+  - name: 🎮 Steam 商店/社区
+    type: select
+    proxies:
+      - 🔰 选择节点
+      - DIRECT
+  - name: 🌩️ Cloudflare
+    type: select
+    proxies:
+      - 🔰 选择节点
+      - DIRECT
+  - name: ☁️ OneDrive
+    type: select
+    proxies:
+      - 🔰 选择节点
+      - DIRECT
+  - name: 🎓学术网站
+    type: select
+    proxies:
+      - DIRECT
+      - 🔰 选择节点
+  - name: 🇨🇳 国内网站
+    type: select
+    proxies:
+      - DIRECT
+      - 🔰 选择节点
+  - name: 🛑 拦截广告
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+      - 🔰 选择节点
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🔰 选择节点
+      - DIRECT
+rules:
+ - DOMAIN,app.biliapi.net,🌏 爱奇艺&哔哩哔哩
+ - DOMAIN,grpc.biliapi.net,🌏 爱奇艺&哔哩哔哩
+ - DOMAIN-SUFFIX,steam-chat.com,🎮 Steam 商店/社区
+ - DOMAIN-SUFFIX,underlords.com,🎮 Steam 商店/社区
+ - DOMAIN-SUFFIX,valvesoftware.com,🎮 Steam 商店/社区
+ - DOMAIN-SUFFIX,steamusercontent.com,🎮 Steam 商店/社区
+ - DOMAIN-KEYWORD,1drv,☁️ OneDrive
+ - DOMAIN-SUFFIX,youtu.be,🔰 选择节点
+ - DOMAIN-SUFFIX,youtube-nocookie.com,🔰 选择节点
+ - DOMAIN-SUFFIX,youtube.com,🔰 选择节点
+ - GEOIP,CN,🇨🇳 国内网站
+ - DOMAIN-KEYWORD,.,🐟 漏网之鱼
+ - MATCH,🐟 漏网之鱼

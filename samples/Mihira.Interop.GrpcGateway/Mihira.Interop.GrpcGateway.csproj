@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mihira.Core\Mihira.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 网关层允许引入 ASP.NET/gRPC 依赖（属于“服务化封装”方案，不计入核心模块依赖隔离约束）。 -->
+    <PackageReference Include="Grpc.AspNetCore" Version="2.65.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.65.0" PrivateAssets="All" />
+    <PackageReference Include="Google.Protobuf" Version="3.27.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Protos\mihira.proto" GrpcServices="Server" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.Interop.GrpcGateway</AssemblyName>
+    <RootNamespace>Mihira.Interop.GrpcGateway</RootNamespace>
+    <Description>服务化封装样例：gRPC + WebAPI 轻量网关，供远程调用。</Description>
+  </PropertyGroup>
+</Project>
+

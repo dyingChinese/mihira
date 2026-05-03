@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Mihira.Core\Mihira.Core.csproj" />
+    <ProjectReference Include="..\Mihira.Protocols\Mihira.Protocols.csproj" />
+    <ProjectReference Include="..\Mihira.Network\Mihira.Network.csproj" />
+    <ProjectReference Include="..\Mihira.Config\Mihira.Config.csproj" />
+    <ProjectReference Include="..\Mihira.Rules\Mihira.Rules.csproj" />
+    <ProjectReference Include="..\Mihira.Connections\Mihira.Connections.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.Host</AssemblyName>
+    <RootNamespace>Mihira.Host</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <Description>主入口：服务启动、生命周期、模块编排。</Description>
+  </PropertyGroup>
+</Project>
+

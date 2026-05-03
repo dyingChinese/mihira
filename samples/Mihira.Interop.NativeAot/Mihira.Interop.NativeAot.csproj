@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mihira.Core\Mihira.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.Interop.NativeAot</AssemblyName>
+    <RootNamespace>Mihira.Interop.NativeAot</RootNamespace>
+    <Description>Native AOT 样例：导出 C ABI（.dll/.so/.dylib）供任意语言调用。</Description>
+
+    <!-- Native AOT 发布配置（示例）：由 CI/脚本针对各平台分别 publish -->
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <StripSymbols>true</StripSymbols>
+    <NativeLib>Shared</NativeLib>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+</Project>
+

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Mihira.Config\Mihira.Config.csproj" />
+    <ProjectReference Include="..\Mihira.Core\Mihira.Core.csproj" />
+    <ProjectReference Include="..\Mihira.Rules\Mihira.Rules.csproj" />
+    <ProjectReference Include="..\Mihira.Protocols\Mihira.Protocols.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.Network</AssemblyName>
+    <RootNamespace>Mihira.Network</RootNamespace>
+    <Description>网络模块：连接转发、路由、DNS 解析、网络 IO。</Description>
+  </PropertyGroup>
+</Project>

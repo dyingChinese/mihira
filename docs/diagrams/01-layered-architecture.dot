@@ -1,0 +1,62 @@
+digraph G {
+  rankdir=TB
+  splines=ortho
+  nodesep=0.45
+  ranksep=0.6
+
+  node [shape=box style="rounded,filled" fillcolor="#E8F4FD" fontname="Noto Sans CJK SC" fontsize=14 margin="0.25,0.18"]
+  edge [fontname="Noto Sans CJK SC" fontsize=12 penwidth=1.2 color="#4A5568"]
+
+  subgraph cluster_core {
+    label="Core（核心层）"
+    color="#2B6CB0"
+    fontname="Noto Sans CJK SC"
+    fontsize=14
+    style="rounded"
+    core [label="Mihira.Core\n- 接口/抽象\n- 工具/常量\n- 异常/诊断\n- 依赖隔离封装" fillcolor="#BEE3F8"]
+  }
+
+  subgraph cluster_domain {
+    label="Domain（领域层）"
+    color="#38A169"
+    fontname="Noto Sans CJK SC"
+    fontsize=14
+    style="rounded"
+    protocols [label="Mihira.Protocols\n协议域模型/实现"]
+    rules [label="Mihira.Rules\n规则/策略组/匹配链"]
+  }
+
+  subgraph cluster_infra {
+    label="Infrastructure（基础设施层）"
+    color="#D69E2E"
+    fontname="Noto Sans CJK SC"
+    fontsize=14
+    style="rounded"
+    network [label="Mihira.Network\n网络IO/转发/DNS"]
+    config [label="Mihira.Config\n配置解析/热加载/持久化\n(适配器：兼容 Mihomo)"]
+    conns [label="Mihira.Connections\n连接池/会话/统计"]
+  }
+
+  subgraph cluster_app {
+    label="Application（应用层）"
+    color="#805AD5"
+    fontname="Noto Sans CJK SC"
+    fontsize=14
+    style="rounded"
+    host [label="Mihira.Host\n模块编排/生命周期\n入口与服务启动" fillcolor="#E9D8FD"]
+  }
+
+  host -> config
+  host -> rules
+  host -> network
+  host -> conns
+  network -> protocols
+  rules -> protocols
+
+  protocols -> core
+  rules -> core
+  network -> core
+  config -> core
+  conns -> core
+}
+

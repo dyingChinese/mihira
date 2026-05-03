@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Mihira.Core\Mihira.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.Config</AssemblyName>
+    <RootNamespace>Mihira.Config</RootNamespace>
+    <Description>配置模块：配置解析、热加载、持久化、兼容 Mihomo 原生 YAML/JSON。</Description>
+  </PropertyGroup>
+</Project>

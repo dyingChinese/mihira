@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mihira.Host\Mihira.Host.csproj" />
+    <ProjectReference Include="..\..\src\Mihira.Config\Mihira.Config.csproj" />
+    <ProjectReference Include="..\..\src\Mihira.Network\Mihira.Network.csproj" />
+    <ProjectReference Include="..\..\src\Mihira.Protocols\Mihira.Protocols.csproj" />
+    <ProjectReference Include="..\..\src\Mihira.Rules\Mihira.Rules.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 测试依赖仅存在于测试项目，不得被业务模块引用 -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.IntegrationTests</AssemblyName>
+    <RootNamespace>Mihira.IntegrationTests</RootNamespace>
+    <IsTestProject>true</IsTestProject>
+    <Description>集成测试：协议、转发、规则全流程用例（与业务代码分离）。</Description>
+  </PropertyGroup>
+</Project>

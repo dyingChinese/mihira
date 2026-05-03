@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Mihira.Core\Mihira.Core.csproj" />
+    <ProjectReference Include="..\Mihira.Config\Mihira.Config.csproj" />
+    <ProjectReference Include="..\Mihira.Protocols\Mihira.Protocols.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>Mihira.Rules</AssemblyName>
+    <RootNamespace>Mihira.Rules</RootNamespace>
+    <Description>规则模块：代理规则匹配、策略组、域名 / IP 过滤。</Description>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
+</Project>

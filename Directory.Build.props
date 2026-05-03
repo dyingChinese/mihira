@@ -1,0 +1,22 @@
+<Project>
+  <!--
+    说明：
+    1) 这里只放“构建级”统一设置，不放任何 PackageReference，避免形成跨模块业务依赖共享。
+    2) 语言/框架版本强制锁定：C# 12 + net10.0（由 global.json 锁定 SDK）。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+
+    <!-- XML 文档：公共 API 必须具备可生成文档的注释 -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+</Project>
+
